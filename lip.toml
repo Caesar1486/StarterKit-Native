@@ -1,0 +1,22 @@
+format = 4
+id = "github.com/Caesar1486/StarterKit"
+version = "26.60.0"
+
+[info]
+name = "StarterKit"
+description = "新手礼包：自动/手动发放、冷却制、按 XUID 记账 / Starter kit for LeviLamina"
+tags = ["platform:levilamina", "type:mod", "starterkit"]
+
+[[variants.""]]
+side = "server"
+platform = "win-x64"
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/StarterKit-server-windows-x64.zip"]
+place = [{ src = "StarterKit/", dest = "mods/StarterKit/" }]
+
+preserve_files = ["mods/StarterKit/config/config.json", "mods/StarterKit/data/claims.json"]
