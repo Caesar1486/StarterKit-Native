@@ -1,5 +1,7 @@
 #include "domain/KitService.h"
 
+#include "infra/ClaimStore.h"
+
 #include "core/KitRules.h"
 
 #include "ll/api/service/Bedrock.h"
@@ -20,7 +22,7 @@ long long nowSeconds() {
 KitService::KitService(std::filesystem::path root, Log* log)
 : mRoot(std::move(root)),
   mLog(log),
-  mConfigFile(mRoot / "config" / "config.json", log),
+  mConfigFile(mRoot / "config.json", log),
   mStore(mRoot / "data" / "claims.json", log),
   mGiver() {}
 
