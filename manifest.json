@@ -1,7 +1,7 @@
 {
     "name": "StarterKit",
     "entry": "StarterKit.dll",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "type": "native",
     "author": "忧渊 (Caesar1486)",
     "description": "StarterKit - 新手礼包：自动/手动发放、一次性或冷却制、按 XUID 记账、背包空间预检"
