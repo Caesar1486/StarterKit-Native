@@ -1,5 +1,7 @@
 #pragma once
 
+class Player; // 前置声明，头文件不拖 mc 世界头进来
+
 #include <chrono>
 #include <filesystem>
 #include <string>
@@ -21,7 +23,7 @@ struct Outcome {
 // 领取/重置的唯一入口。命令层、事件层都只调这里，保证同一条规则只写一遍。
 class KitService {
 public:
-    KitService(std::filesystem::path root, Log* log);
+    KitService(std::filesystem::path root, infra::Log* log);
 
     void reload();
 
@@ -40,7 +42,7 @@ private:
     [[nodiscard]] int onlineSeconds(std::string const& xuid, long long now) const;
 
     std::filesystem::path mRoot;
-    Log*                  mLog;
+    infra::Log*                  mLog;
     infra::ConfigFile     mConfigFile;
     infra::ClaimStore     mStore;
     infra::ItemGiver      mGiver;

@@ -19,7 +19,7 @@ long long nowSeconds() {
 
 } // namespace
 
-KitService::KitService(std::filesystem::path root, Log* log)
+KitService::KitService(std::filesystem::path root, infra::Log* log)
 : mRoot(std::move(root)),
   mLog(log),
   mConfigFile(mRoot / "config.json", log),
