@@ -17,6 +17,9 @@ public:
 
     [[nodiscard]] core::NormalizedConfig load();
 
+    // 首次运行写出一份带注释式字段的默认配置，方便直接改。
+    void save(core::NormalizedConfig const& config);
+
 private:
     std::filesystem::path mPath;
     Log*                  mLog;

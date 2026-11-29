@@ -38,7 +38,8 @@ core::NormalizedConfig ConfigFile::load() {
     std::ifstream file(mPath, std::ios::binary);
     if (!file) {
         core::NormalizedConfig fresh = core::normalize(raw);
-        if (mLog) mLog->info("未找到 " + mPath.string() + "，使用内置默认礼包");
+        save(fresh);
+        if (mLog) mLog->info("未找到 " + mPath.string() + "，已写出默认配置");
         return fresh;
     }
 
@@ -81,6 +82,25 @@ core::NormalizedConfig ConfigFile::load() {
         for (auto const& warning : normalized.warnings) mLog->warn(warning);
     }
     return normalized;
+}
+
+void ConfigFile::save(core::NormalizedConfig const& config) {
+    json doc;
+    doc["enabled"]        = config.config.enabled;
+    doc["autoClaim"]      = config.config.autoClaim;
+    doc["cooldownDays"]   = config.config.cooldownDays;
+    doc["minPlayMinutes"] = config.config.minPlayMinutes;
+    doc["items"]          = json::array();
+    for (auto const& item : config.config.items) {
+        doc["items"].push_back({{"type", item.type}, {"count", item.count}});
+    }
+
+    std::ofstream out(mPath, std::ios::binary | std::ios::trunc);
+    if (!out) {
+        if (mLog) mLog->error("写配置失败：" + mPath.string());
+        return;
+    }
+    out << doc.dump(4) << '\n';
 }
 
 } // namespace starterkit::infra
