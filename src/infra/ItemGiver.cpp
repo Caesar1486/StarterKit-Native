@@ -6,6 +6,9 @@
 #include "mc/world/actor/player/Inventory.h"
 #include "mc/world/item/ItemStack.h"
 
+#include <utility>
+#include <vector>
+
 namespace starterkit::infra {
 
 GiveResult ItemGiver::give(::Player& player, std::vector<core::ItemSpec> const& items) {
@@ -26,15 +29,24 @@ GiveResult ItemGiver::give(::Player& player, std::vector<core::ItemSpec> const& 
     }
 
     GiveResult result;
+
+    // 先把所有条目建成 ItemStack 校验一遍，再动背包：避免“发到一半发现物品 id 写错”，
+    // 玩家拿了半套却因为没记账可以再领一次。
+    std::vector<ItemStack> stacks;
+    stacks.reserve(items.size());
     for (auto const& spec : items) {
         ItemStack stack;
         stack.reinit(spec.type, spec.count, 0);
         if (stack.isNull()) {
-            result.message = "配置里有服务端不认识的物品：" + spec.type;
+            result.message = "配置里有服务端不认识的物品：" + spec.type + "（本次未发放任何物品）";
             return result;
         }
+        stacks.push_back(std::move(stack));
+    }
+
+    for (auto& stack : stacks) {
         if (!inventory.add(stack)) {
-            result.message = "发放 " + spec.type + " 时背包写入失败，请重试";
+            result.message = "背包写入失败，已发放 " + std::to_string(result.given) + " 组，剩余未发放";
             return result;
         }
         ++result.given;

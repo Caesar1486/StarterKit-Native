@@ -22,6 +22,8 @@ public:
     [[nodiscard]] std::size_t              size() const { return mRecords.size(); }
 
 private:
+    bool writeDoc(); // 全量重写：tmp → bak → rename，任何一步失败都不会留下半个文件
+
     std::filesystem::path                              mPath;
     Log*                                               mLog;
     std::unordered_map<std::string, core::ClaimRecord> mRecords;

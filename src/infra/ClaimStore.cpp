@@ -66,7 +66,10 @@ core::ClaimRecord const* ClaimStore::find(std::string const& xuid) const {
 
 bool ClaimStore::put(std::string const& xuid, core::ClaimRecord record) {
     mRecords[xuid] = record;
+    return writeDoc();
+}
 
+bool ClaimStore::writeDoc() {
     json doc;
     doc["schema"]  = kSchemaVersion;
     json players   = json::object();
@@ -97,10 +100,7 @@ bool ClaimStore::put(std::string const& xuid, core::ClaimRecord record) {
     std::error_code ec;
     if (std::filesystem::exists(mPath)) {
         std::filesystem::copy_file(mPath, bak, std::filesystem::copy_options::overwrite_existing, ec);
-        if (ec) {
-            if (mLog) mLog->warn("备份旧台账失败：" + ec.message());
-            ec.clear();
-        }
+        ec.clear();
     }
     std::filesystem::rename(tmp, mPath, ec);
     if (ec) {
@@ -112,23 +112,14 @@ bool ClaimStore::put(std::string const& xuid, core::ClaimRecord record) {
 
 void ClaimStore::erase(std::string const& xuid) {
     if (mRecords.erase(xuid) != 0) {
-        json doc;
-        doc["schema"]  = kSchemaVersion;
-        json players   = json::object();
-        for (auto const& [key, value] : mRecords) {
-            players[key] = {{"name", value.name}, {"claimedAt", value.claimedAt}, {"times", value.times}};
-        }
-        doc["players"] = std::move(players);
-        std::ofstream out(mPath, std::ios::binary | std::ios::trunc);
-        if (out) out << doc.dump(2);
+        writeDoc();
         if (mLog) mLog->info("已清除领取记录：" + xuid);
     }
 }
 
 void ClaimStore::clear() {
     mRecords.clear();
-    std::ofstream out(mPath, std::ios::binary | std::ios::trunc);
-    if (out) out << "{\"schema\":1,\"players\":{}}";
+    writeDoc();
 }
 
 } // namespace starterkit::infra
