@@ -1,5 +1,7 @@
 #pragma once
 
+class Player; // 前置声明，头文件不拖 mc 世界头进来
+
 #include <string>
 #include <vector>
 
