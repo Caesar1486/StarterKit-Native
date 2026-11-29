@@ -3,7 +3,7 @@
 #include "core/KitRules.h"
 
 #include "mc/world/actor/player/Player.h"
-#include "mc/world/inventory/Inventory.h"
+#include "mc/world/actor/player/Inventory.h"
 #include "mc/world/item/ItemStack.h"
 
 namespace starterkit::infra {
