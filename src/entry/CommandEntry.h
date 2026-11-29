@@ -7,7 +7,7 @@ namespace starterkit::entry {
 
 class CommandEntry {
 public:
-    CommandEntry(domain::KitService& service, Log& log) : mService(service), mLog(log) {}
+    CommandEntry(domain::KitService& service, infra::Log& log) : mService(service), mLog(log) {}
 
     // 幂等：热重载会再次调用。
     bool registerAll();
@@ -17,7 +17,7 @@ private:
     bool registerAdminCommands();
 
     domain::KitService& mService;
-    Log&                mLog;
+    infra::Log&                mLog;
     bool                mRegistered{false};
 };
 

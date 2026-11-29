@@ -9,14 +9,14 @@ namespace starterkit::entry {
 
 class EventEntry {
 public:
-    EventEntry(domain::KitService& service, Log& log) : mService(service), mLog(log) {}
+    EventEntry(domain::KitService& service, infra::Log& log) : mService(service), mLog(log) {}
 
     bool subscribe();
     void unsubscribe();
 
 private:
     domain::KitService& mService;
-    Log&                mLog;
+    infra::Log&                mLog;
     ll::event::ListenerPtr mJoinListener;
     ll::event::ListenerPtr mLeaveListener;
 };
