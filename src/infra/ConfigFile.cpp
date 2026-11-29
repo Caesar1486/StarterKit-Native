@@ -1,5 +1,7 @@
 #include "infra/ConfigFile.h"
 
+#include "core/KitRules.h"
+
 #include <fstream>
 #include <sstream>
 
